@@ -2,176 +2,196 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case study: Automated WhatsApp Operational Log Ingestion & Structuring Pipeline (POSKO LRTJ 1B) — real-time AI ETL pipeline for LRT Jakarta Phase 1B monitoring reports.">
-  <title>Automated WhatsApp Operational Log Pipeline (POSKO LRTJ 1B) — Fadel Widjaya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POSKO LRTJ 1B Monitoring Pipeline — Case Study · Fadel Widjaya</title>
+  <meta name="description" content="Case study: a Node.js and FastAPI pipeline that turns WhatsApp shift-monitoring reports from LRT Jakarta Phase 1B into validated Google Sheets records, with review queues and fail-closed parsing.">
+  <link rel="canonical" href="https://fadel3215a.github.io/fadelwidjaya.github.io/projects/posko-lrtj-1b/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="POSKO LRTJ 1B Monitoring Pipeline — Case Study">
+  <meta property="og:description" content="WhatsApp shift reports to structured, validated spreadsheet records for rail operations monitoring.">
+  <meta property="og:url" content="https://fadel3215a.github.io/fadelwidjaya.github.io/projects/posko-lrtj-1b/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%2334d3b4' text-anchor='middle'%3EFW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="case-study-page">
+<body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="../../index.html">Fadel Widjaya</a>
-      <nav class="site-nav site-nav--case-study" aria-label="Case study">
-        <a class="text-link case-study-back" href="../../index.html#projects">← Back to projects</a>
-      </nav>
+      <a class="logo" href="../../"><span class="logo-mark" aria-hidden="true">FW</span>Fadel Widjaya</a>
+      <a class="back-link" href="../../#projects">← All projects</a>
     </div>
   </header>
 
-  <main id="main" class="case-study">
-    <article class="container narrow">
-      <header class="case-study-header">
-        <p class="card-label">Real-Time Data Engineering · Multi-Model AI Pipeline</p>
-        <h1>Automated WhatsApp Operational Log Ingestion &amp; Structuring Pipeline (POSKO LRTJ 1B)</h1>
-        <p class="lead">
-          An automated end-to-end pipeline that ingests, parses, and structures unstructured daily
-          monitoring reports from the POSKO LRT Jakarta Phase 1B WhatsApp coordination group into a
-          centralized Google Sheets database.
+  <main id="main">
+    <header class="cs-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../#projects">Projects</a></li>
+            <li aria-current="page">POSKO Monitoring Pipeline</li>
+          </ol>
+        </nav>
+        <p class="eyebrow">P-04 · Data pipeline</p>
+        <h1>POSKO LRTJ 1B Monitoring Pipeline</h1>
+        <p class="cs-summary">
+          A pipeline that captures shift-monitoring reports posted in the LRT Jakarta Phase 1B
+          operations coordination group (POSKO) and turns them into structured, validated rows in
+          the monitoring spreadsheet, one tab per subsystem.
         </p>
-      </header>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Sole developer</dd></div>
+          <div><dt>Timeline</dt><dd>Sep – Nov 2026</dd></div>
+          <div><dt>Status</dt><dd>Pre-deployment remediation</dd></div>
+          <div><dt>Code</dt><dd>Private (operational data)</dd></div>
+        </dl>
+      </div>
+    </header>
 
-      <section aria-labelledby="exec-summary-heading">
-        <h2 id="exec-summary-heading">Executive Summary</h2>
-        <p>
-          Built an automated end-to-end operational pipeline to ingest, parse, and structure
-          unstructured daily monitoring reports from the POSKO LRT Jakarta Phase 1B WhatsApp
-          coordination group into a centralized Google Sheets database. Replaced manual log
-          transcription across multiple operational sub-systems (TPSS, Platform Screen Doors, OCC
-          Signaling, and LRV) with real-time AI field extraction, automated schema routing, and
-          dual-channel notification loops.
-        </p>
-      </section>
+    <div class="container cs-layout">
+      <nav class="cs-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#objectives">Objectives</a></li>
+          <li><a href="#contribution">My contribution</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#technologies">Technologies</a></li>
+          <li><a href="#implementation">Implementation</a></li>
+          <li><a href="#results">Results &amp; limitations</a></li>
+          <li><a href="#links">Links</a></li>
+        </ol>
+      </nav>
 
-      <section aria-labelledby="architecture-heading">
-        <h2 id="architecture-heading">System Architecture &amp; Data Flow</h2>
-        <div class="code-window">
-          <p class="code-window-lang">text</p>
-<pre class="code-window-body"><code>[ WhatsApp Group: POSKO LRTJ 1B ]               │
-               ▼ (Live Socket Event / Baileys WS)
-[ Node.js Listener ] ──► (Filter: Group JID &amp; Keyword Regex)
-               │
-               ▼ (HTTP POST /process-report)
-[ FastAPI Backend Engine ]
-               ├── 1. Deduplication Check (In-Memory Hash Filter)
-               ├── 2. LLM Parsing (Gemini API with Fallback Cascade)
-               └── 3. Dynamic Column Mapping &amp; Schema Matching
-               │
-               ├────────────────────────┬────────────────────────┐
-               ▼                        ▼                        ▼
-     [ Google Sheets API ]    [ Google Chat Webhook ]   [ Outbound WhatsApp ]
-     (TPSS, PSD, OCC, LRV)     (Real-Time Alert Space)   (Confirmation Loop)</code></pre>
-        </div>
-      </section>
+      <article class="cs-body">
+        <section id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h">Problem</h2>
+          <p>
+            Shift teams report the condition of each subsystem (traction power substations, platform
+            screen doors, OCC signalling, rolling stock and fare collection) as free-text WhatsApp
+            messages that follow loose templates. To be counted or searched, each report has to be
+            copied into the monitoring spreadsheet by hand.
+          </p>
+          <p>
+            Manual transcription is slow, easy to get wrong, and leaves no trace of which message
+            produced which row.
+          </p>
+        </section>
 
-      <section aria-labelledby="highlights-heading">
-        <h2 id="highlights-heading">Key Technical Highlights &amp; Engineering Decisions</h2>
+        <section id="objectives" aria-labelledby="objectives-h">
+          <h2 id="objectives-h">Objectives</h2>
+          <ul>
+            <li>Capture reports as they are posted and write each one to the correct subsystem tab exactly once.</li>
+            <li>Parse known templates with deterministic rules; never guess when a report is incomplete or ambiguous.</li>
+            <li>Make every step traceable from the original message to the spreadsheet row.</li>
+            <li>Import historical chat exports safely, without duplicates or uncontrolled bulk writes.</li>
+          </ul>
+        </section>
 
-        <h3>Event-Driven Real-Time Ingestion (Node.js + Baileys)</h3>
-        <ul>
-          <li>Engineered a lightweight Node.js daemon using Baileys to hook into WhatsApp Web sockets.</li>
-          <li>Implemented targeted JID filtering (<code>120363429448950939@g.us</code>) and regex-based header identification (<code>LAPORAN HARIAN</code>, <code>MONITORING</code>, <code>LOG OCC</code>) to eliminate noise and casual messages.</li>
-          <li>Built session auto-reconnection with Exponential Backoff and a local HTTP management API for backfilling missed messages.</li>
-        </ul>
+        <section id="contribution" aria-labelledby="contribution-h">
+          <h2 id="contribution-h">My contribution</h2>
+          <p>
+            This is a self-initiated project based on my coordination work. I mapped the report
+            templates and the spreadsheet structure, defined the parsing and review rules, and built
+            the system with AI coding assistance. I also commissioned and acted on a read-only
+            integration audit before deployment, and I keep a remediation log with a rollback point
+            for every change.
+          </p>
+        </section>
 
-        <h3>Fault-Tolerant AI Extraction Cascade (FastAPI + Google Gemini API)</h3>
-        <ul>
-          <li>Designed a multi-tier fallback architecture (<code>gemini-3.8-flash</code> → <code>gemini-3-flash-preview</code> → <code>gemini-3.1-flash-lite</code>) to guarantee structured JSON output during 429 Rate Limits or 503 API spikes.</li>
-          <li>Handled Indonesian railway terminology and varied shift formatting deterministically, extracting over 20+ operational parameters per report type without hardcoded regex rules.</li>
-        </ul>
+        <section id="architecture" aria-labelledby="architecture-h">
+          <h2 id="architecture-h">Technical architecture</h2>
+          <ol class="flow">
+            <li><strong>Listener (Node.js, Baileys)</strong><span>Receives messages from the configured group only, ignores its own messages and keeps text that matches a report template.</span></li>
+            <li><strong>Dedupe and queues</strong><span>A processed ledger keyed by message ID prevents double writes. Retryable failures go to a retry queue with backoff; uncertain ones go to a review queue.</span></li>
+            <li><strong>Backend (FastAPI)</strong><span>Classifies the subsystem, then runs the deterministic parser: section grouping, shift and time-window checks, date gates.</span></li>
+            <li><strong>Fail-closed AI gate</strong><span>Daily checklists never go to AI. An optional Gemini extractor exists for other reports but is off by default.</span></li>
+            <li><strong>Google Sheets writer</strong><span>Finds an existing row by report ID or appends a new one, then updates the monthly summary sheet.</span></li>
+            <li><strong>Notifications and logs</strong><span>Google Chat webhook alerts, and JSON Lines event logs that carry one correlation ID across listener and backend.</span></li>
+          </ol>
+        </section>
 
-        <h3>Schema-Aware Tab Routing &amp; State Persistence (Google Sheets API)</h3>
-        <ul>
-          <li>Automated header matching and dynamic row insertion across distinct sheet tabs (<code>TPSS</code>, <code>PSD_PLATFORM</code>, <code>OCC_SIGNALING</code>, <code>Log_LRV</code>).</li>
-          <li>Implemented custom SSL socket pool refreshing (<code>cache_discovery=False</code>) and retry loops to prevent transport drops during long AI fallback delays.</li>
-          <li>Integrated an in-memory deduplication layer to skip redundant posts during bulk imports and live socket retries.</li>
-        </ul>
+        <section id="technologies" aria-labelledby="technologies-h">
+          <h2 id="technologies-h">Technologies used</h2>
+          <ul class="tag-list">
+            <li>Python 3.12</li><li>FastAPI</li><li>Pydantic</li><li>Node.js</li><li>Baileys</li>
+            <li>Google Sheets API</li><li>Google Chat webhooks</li><li>Gemini API (optional)</li><li>unittest</li><li>PowerShell</li><li>Git</li>
+          </ul>
+        </section>
 
-        <h3>Dual-Mode Operation (Live Sync &amp; Historical Bulk Import)</h3>
-        <ul>
-          <li>Developed a companion bulk import CLI tool (<code>bulk_upload.py</code>) to process multi-month historical <code>.txt</code> chat exports, normalizing legacy data backlogs into the active operational sheet.</li>
-        </ul>
-      </section>
+        <section id="implementation" aria-labelledby="implementation-h">
+          <h2 id="implementation-h">Implementation</h2>
+          <h3>Parsing rules</h3>
+          <p>
+            A daily checklist is accepted only if every line maps to a known label and the incident
+            section says "Nihil" (none) or lists exactly one specific incident. Unknown items, missing
+            items, conflicting counts or unreadable dates send the report to review. Nothing is
+            filled in by default.
+          </p>
+          <h3>Safe historical import</h3>
+          <p>
+            The bulk importer is a dry run by default. A real write requires an operator name and a
+            reason, is capped at 20 items per run, and writes an audit record before changing the sheet.
+          </p>
+          <h3>Privacy</h3>
+          <p>
+            Credentials, WhatsApp session data and chat exports are excluded from version control.
+            Real staff names, phone numbers and group identifiers in test fixtures were replaced with
+            synthetic values.
+          </p>
+          <h3>Testing</h3>
+          <p>
+            As of 1 November 2026: 410 backend unit tests passing, 149 listener tests passing in three
+            consecutive runs, and 11 of 11 end-to-end tests passing against the real backend.
+          </p>
+        </section>
 
-      <section aria-labelledby="tech-stack-heading">
-        <h2 id="tech-stack-heading">Tech Stack</h2>
-        <div class="table-wrap">
-          <table class="tech-table">
-            <thead>
-              <tr>
-                <th scope="col">Layer</th>
-                <th scope="col">Technologies &amp; Tools</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Backend Framework</th>
-                <td>Python 3.12, FastAPI, Uvicorn, Pydantic</td>
-              </tr>
-              <tr>
-                <th scope="row">Ingestion Engine</th>
-                <td>Node.js, Baileys (@whiskeysockets/baileys), Express</td>
-              </tr>
-              <tr>
-                <th scope="row">Artificial Intelligence</th>
-                <td>Google Gemini API (google-genai), OpenCode Zen Fallback</td>
-              </tr>
-              <tr>
-                <th scope="row">Storage &amp; Integrations</th>
-                <td>Google Sheets API (googleapiclient), Google Chat Webhooks</td>
-              </tr>
-              <tr>
-                <th scope="row">Environment &amp; Tooling</th>
-                <td>PowerShell, Git, Virtualenv</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+        <section id="results" aria-labelledby="results-h">
+          <h2 id="results-h">Results and limitations</h2>
+          <div class="callout">
+            <p>
+              <strong>Not yet in production.</strong> A read-only integration audit on 1 November 2026
+              confirmed that the safety controls work together, and recommended closing several
+              security and replay-safety items before deployment. Most were fixed the same day; the
+              rest are tracked in a phased remediation log.
+            </p>
+          </div>
+          <ul>
+            <li><strong>No production metrics yet.</strong> I do not claim time savings or accuracy figures until the system has run live.</li>
+            <li><strong>Template-dependent.</strong> Reports that change format are held for review until rules are added.</li>
+            <li><strong>Unofficial WhatsApp client.</strong> The listener depends on the Baileys library, which can break when WhatsApp changes.</li>
+            <li><strong>Single-machine deployment.</strong> It runs on one Windows host, with a recovery runbook but no redundancy.</li>
+          </ul>
+        </section>
 
-      <section aria-labelledby="metrics-heading">
-        <h2 id="metrics-heading">Key Metrics &amp; Impact</h2>
-        <ul>
-          <li><strong>100% Data Structuring Automation:</strong> Converted raw, unstructured multi-line text messages into 20+ normalized relational spreadsheet columns automatically.</li>
-          <li><strong>Near-Zero Data Loss:</strong> Achieved fault tolerance across API rate limits and network socket resets using an asynchronous 120-second request timeout window and model cascades.</li>
-          <li><strong>Eliminated Manual Reporting Bottleneck:</strong> Reduced report log latency from manual end-of-shift typing to under 15 seconds real-time ingestion.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="resume-heading">
-        <h2 id="resume-heading">Resume / LinkedIn Bullet Points</h2>
-        <ul>
-          <li><strong>Automated Railway Site Data Pipeline:</strong> Engineered a real-time ETL pipeline using FastAPI, Node.js (Baileys), and Google Gemini AI to auto-parse unstructured WhatsApp operational updates into Google Sheets for LRT Jakarta Phase 1B.</li>
-          <li><strong>Resilient Multi-Model AI Extraction:</strong> Built a deterministic LLM cascade architecture (gemini-flash models) with automated failover logic, ensuring 100% uptime and zero dropped records during API quota exhaustion.</li>
-          <li><strong>Dynamic Database Routing:</strong> Implemented schema-aware dynamic column mapping and SSL socket retry logic across 4+ operational domain tabs (TPSS, PSD, OCC, LRV), handling automated deduplication and historical backfill processing.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="links-heading">
-        <h2 id="links-heading">Links</h2>
-        <ul class="case-study-links">
-          <li><a href="../../index.html#projects">All projects</a></li>
-          <li><a href="../../index.html#experience">Professional experience</a></li>
-        </ul>
-      </section>
-
-      <footer class="case-study-footer">
-        <a class="btn btn-secondary" href="../../index.html#projects">← All projects</a>
-      </footer>
-    </article>
+        <section id="links" aria-labelledby="links-h">
+          <h2 id="links-h">Links</h2>
+          <p>The repository is private because it handles operational data. A redacted walkthrough can be shared on request.</p>
+          <ul class="link-list">
+            <li><a href="../automated-infrastructure-reporting/">Related: Automated Infrastructure Reporting (weekly report from the same sheet)</a></li>
+            <li><a href="../../#experience">Professional experience at Len Railway System</a></li>
+          </ul>
+          <div class="cs-next">
+            <a class="btn btn-secondary" href="../opspilot/">← OpsPilot AI</a>
+            <a class="btn btn-secondary" href="../../#research">Research &amp; development →</a>
+          </div>
+        </section>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Muhhammad Fadel Widjaya Baslin</p>
+      <p>&copy; <span id="year">2026</span> Muhammad Fadel Widjaya Baslin</p>
       <nav class="footer-links" aria-label="Social links">
-        <a class="footer-link" href="https://github.com/Fadel3215a" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="footer-link" href="https://linkedin.com/in/muhhammad-fadel-widjaya-baslin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="footer-link" href="mailto:mfadelwb@gmail.com">Email</a>
+        <a href="https://github.com/Fadel3215a" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/muhhammad-fadel-widjaya-baslin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mfadelwb@gmail.com">Email</a>
       </nav>
     </div>
   </footer>
 
-  <script src="../../js/script.js"></script>
+  <script src="../../js/script.js" defer></script>
 </body>
 </html>

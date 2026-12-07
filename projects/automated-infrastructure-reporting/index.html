@@ -2,153 +2,179 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case study: Automated Infrastructure Reporting — Python automation pipeline for LRT Jakarta Phase 1B daily reporting.">
-  <title>Automated Infrastructure Reporting — Fadel Widjaya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automated Infrastructure Reporting — Case Study · Fadel Widjaya</title>
+  <meta name="description" content="Case study: a Python tool that reads the LRT Jakarta Phase 1B operations monitoring Google Sheet and generates a validated weekly PowerPoint report.">
+  <link rel="canonical" href="https://fadel3215a.github.io/fadelwidjaya.github.io/projects/automated-infrastructure-reporting/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automated Infrastructure Reporting — Case Study">
+  <meta property="og:description" content="Python, Google Sheets API and python-pptx: a read-only weekly report generator for rail operations monitoring.">
+  <meta property="og:url" content="https://fadel3215a.github.io/fadelwidjaya.github.io/projects/automated-infrastructure-reporting/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%2334d3b4' text-anchor='middle'%3EFW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="case-study-page">
+<body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="../../index.html">Fadel Widjaya</a>
-      <nav class="site-nav site-nav--case-study" aria-label="Case study">
-        <a class="text-link case-study-back" href="../../index.html#projects">← Back to projects</a>
-      </nav>
+      <a class="logo" href="../../"><span class="logo-mark" aria-hidden="true">FW</span>Fadel Widjaya</a>
+      <a class="back-link" href="../../#projects">← All projects</a>
     </div>
   </header>
 
-  <main id="main" class="case-study">
-    <article class="container narrow">
-      <header class="case-study-header">
-        <p class="card-label">Automation · Operations</p>
+  <main id="main">
+    <header class="cs-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../#projects">Projects</a></li>
+            <li aria-current="page">Automated Infrastructure Reporting</li>
+          </ol>
+        </nav>
+        <p class="eyebrow">P-02 · Python automation</p>
         <h1>Automated Infrastructure Reporting</h1>
-        <p class="lead">
-          A Python-based automation pipeline developed to streamline daily reporting on the
-          LRT Jakarta Phase 1B infrastructure project.
+        <p class="cs-summary">
+          A command-line tool that turns the operations monitoring spreadsheet for LRT Jakarta
+          Phase 1B into a weekly PowerPoint report, so the weekly summary is generated from the
+          same records every time instead of being assembled by hand.
         </p>
-      </header>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Sole developer</dd></div>
+          <div><dt>Timeline</dt><dd>Oct 2026</dd></div>
+          <div><dt>Status</dt><dd>Working internal tool</dd></div>
+          <div><dt>Code</dt><dd>Private (project data)</dd></div>
+        </dl>
+      </div>
+    </header>
 
-      <section aria-labelledby="origin-heading">
-        <h2 id="origin-heading">Origin</h2>
-        <p>
-          This project came from my work as Site Coordinator &amp; Resources Specialist on
-          Len Railway System — LRT Jakarta Phase 1B, Velodrome to Manggarai. Part of my role
-          involved preparing operational reports, monitoring project timelines and submission
-          status, and maintaining structured project information in Excel and Google Sheets.
-        </p>
-        <p>
-          As reporting became a recurring daily task, I saw an opportunity to make the process
-          more efficient — not by changing what information management needed, but by reducing
-          the repetitive manual work involved in compiling it.
-        </p>
-      </section>
+    <div class="container cs-layout">
+      <nav class="cs-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#objectives">Objectives</a></li>
+          <li><a href="#contribution">My contribution</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#technologies">Technologies</a></li>
+          <li><a href="#implementation">Implementation</a></li>
+          <li><a href="#results">Results &amp; limitations</a></li>
+          <li><a href="#links">Links</a></li>
+        </ol>
+      </nav>
 
-      <section aria-labelledby="problem-heading">
-        <h2 id="problem-heading">Problem</h2>
-        <p>
-          Daily infrastructure reporting involved repetitive manual compilation. Project data —
-          timelines, submission status, operational progress — lived in structured spreadsheets,
-          but pulling it together into consistent reports required the same steps each day.
-        </p>
-        <p>
-          That repetition created operational overhead and made consistency harder to maintain.
-          Small variations in how data was compiled could produce reports that did not align,
-          which mattered because these reports supported management decision-making and progress
-          tracking.
-        </p>
-      </section>
+      <article class="cs-body">
+        <section id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h">Problem</h2>
+          <p>
+            Operational monitoring on the project is recorded per subsystem (traction power, platform
+            screen doors, signalling, rolling stock and fare collection). Management needs a weekly
+            summary of incidents and their status. Building that summary by hand means filtering
+            several worksheets, counting records, copying tables into slides and checking dates, every
+            week.
+          </p>
+          <p>
+            Done manually, the counts can drift from the source sheet, rows can be missed, and the
+            report depends on whoever prepared it that week.
+          </p>
+        </section>
 
-      <section aria-labelledby="approach-heading">
-        <h2 id="approach-heading">Approach</h2>
-        <p>
-          I started by mapping the existing reporting workflow: what data sources were used,
-          what the output needed to look like, and where manual steps introduced delay or
-          inconsistency. Rather than proposing a new tracking system, I focused on automating
-          the compilation step within the workflow already in use.
-        </p>
-        <p>
-          I explored how Python could connect to the structured data I was already maintaining
-          and generate reports in a repeatable format. The goal was to preserve the operational
-          requirements while removing repetitive manual assembly.
-        </p>
-      </section>
+        <section id="objectives" aria-labelledby="objectives-h">
+          <h2 id="objectives-h">Objectives</h2>
+          <ul>
+            <li>Generate the weekly deck from the authoritative Google Sheet with one command.</li>
+            <li>Never modify the source data: the reporting path is read-only.</li>
+            <li>Keep every in-scope row, and state in the report itself how the numbers were derived.</li>
+            <li>Produce a native, editable PowerPoint file that colleagues can adjust before sharing.</li>
+          </ul>
+        </section>
 
-      <section aria-labelledby="implementation-heading">
-        <h2 id="implementation-heading">Implementation</h2>
-        <p>
-          I developed a Python-based automation pipeline — a custom tool that consolidates
-          project data from structured spreadsheet sources and generates operational reports.
-          The pipeline was built around the actual reporting workflow on the project, not around
-          abstract automation concepts.
-        </p>
-        <p>
-          The tool integrates with the Excel and Google Sheets data I was already responsible
-          for maintaining, processing structured project information and producing report output
-          as part of a repeatable daily workflow.
-        </p>
-      </section>
+        <section id="contribution" aria-labelledby="contribution-h">
+          <h2 id="contribution-h">My contribution</h2>
+          <p>
+            I identified the need from my own reporting work, defined what the weekly report must
+            contain, and built the tool with AI coding assistance. I chose the read-only design,
+            the date rules (Monday–Sunday weeks in Asia/Jakarta time) and the validation checks, and
+            I reviewed the generated decks against the sheet.
+          </p>
+        </section>
 
-      <section aria-labelledby="outcome-heading">
-        <h2 id="outcome-heading">Outcome</h2>
-        <p>
-          The deliverable was an automated reporting workflow designed to streamline the daily
-          reporting process and improve data consistency. The pipeline replaced manual compilation
-          with a structured, repeatable process tied to the project's existing data sources.
-        </p>
-        <p>
-          This was a practical operational tool built for a specific project context — not a
-          commercial product. Its value was in making a recurring coordination task more reliable
-          and less dependent on manual repetition.
-        </p>
-      </section>
+        <section id="architecture" aria-labelledby="architecture-h">
+          <h2 id="architecture-h">Technical architecture</h2>
+          <ol class="flow">
+            <li><strong>Sheet reader</strong><span>Reads the five operational worksheets through the Google Sheets API with a service account.</span></li>
+            <li><strong>Record filter</strong><span>Selects rows by report date for the requested week (Asia/Jakarta), preserving every matching row.</span></li>
+            <li><strong>Statistics</strong><span>Builds per-subsystem counts, incident classifications and open/closed status.</span></li>
+            <li><strong>Summary</strong><span>Writes the opening summary and the final cross-subsystem summary.</span></li>
+            <li><strong>PowerPoint builder</strong><span>Creates native slides: opening, one slide per subsystem with tables and a classification chart, and a closing summary.</span></li>
+            <li><strong>Package validation</strong><span>Checks ZIP integrity, required OOXML parts, XML well-formedness, internal relationships, slide and chart counts, and that the file reloads.</span></li>
+          </ol>
+        </section>
 
-      <section aria-labelledby="learned-heading">
-        <h2 id="learned-heading">What I learned</h2>
-        <ul>
-          <li><strong>Translating operational problems into technical solutions.</strong> The starting point was a real reporting workflow I managed daily — not a technology choice looking for a problem.</li>
-          <li><strong>Python automation in practice.</strong> Building a pipeline that works with existing spreadsheet data requires understanding both the code and the operational context it serves.</li>
-          <li><strong>Real-world operational requirements.</strong> Automation only helps if it respects how stakeholders actually use reports and what information they need to make decisions.</li>
-          <li><strong>Data consistency.</strong> Structured, repeatable compilation reduces variation that can undermine trust in operational reporting.</li>
-          <li><strong>Building tools around workflows.</strong> The most useful automation follows the work as it already happens, rather than forcing a new process for the sake of using technology.</li>
-        </ul>
-      </section>
+        <section id="technologies" aria-labelledby="technologies-h">
+          <h2 id="technologies-h">Technologies used</h2>
+          <ul class="tag-list">
+            <li>Python 3</li><li>Google Sheets API</li><li>python-pptx</li><li>argparse</li><li>unittest</li><li>Google Sheets</li>
+          </ul>
+        </section>
 
-      <section aria-labelledby="tools-heading">
-        <h2 id="tools-heading">Tools &amp; technologies</h2>
-        <ul class="tag-list">
-          <li>Python</li>
-          <li>Excel</li>
-          <li>Google Sheets</li>
-        </ul>
-      </section>
+        <section id="implementation" aria-labelledby="implementation-h">
+          <h2 id="implementation-h">Implementation</h2>
+          <ul>
+            <li>CLI with <code>--start</code> (Monday) and <code>--end</code> (Sunday) arguments and a configurable output folder.</li>
+            <li>Subsystem order and limits come from configuration, so a workbook with a different tab order does not need code changes.</li>
+            <li>Each subsystem slide carries an integrity note so readers can see how many records the numbers are based on.</li>
+            <li>Empty weeks produce an explicit "no records" slide rather than a missing section.</li>
+            <li>20 unit tests cover filtering, statistics and slide generation.</li>
+          </ul>
+          <p>
+            The tool lives in the same codebase as the
+            <a href="../posko-lrtj-1b/">POSKO monitoring pipeline</a>, which is what fills the sheet
+            this report reads from.
+          </p>
+        </section>
 
-      <section aria-labelledby="links-heading">
-        <h2 id="links-heading">Links</h2>
-        <ul class="case-study-links">
-          <li><a href="../../index.html#projects">All projects</a></li>
-          <li><a href="../../index.html#experience">Professional experience</a></li>
-        </ul>
-      </section>
+        <section id="results" aria-labelledby="results-h">
+          <h2 id="results-h">Results and limitations</h2>
+          <div class="callout callout--ok">
+            <p>Generated a complete weekly report for 5–11 October 2026 directly from the monitoring sheet.</p>
+          </div>
+          <ul>
+            <li><strong>No time-saving figure yet.</strong> I have not measured manual versus automated preparation time, so I do not claim one.</li>
+            <li><strong>Validation is structural.</strong> It proves the file is well-formed and reloads; it does not replace a person opening the deck in PowerPoint.</li>
+            <li><strong>Depends on the sheet's column titles.</strong> Renamed columns need a configuration update.</li>
+            <li><strong>Code and output are private</strong> because they contain project operational data.</li>
+          </ul>
+        </section>
 
-      <footer class="case-study-footer">
-        <a class="btn btn-secondary" href="../../index.html#projects">← All projects</a>
-      </footer>
-    </article>
+        <section id="links" aria-labelledby="links-h">
+          <h2 id="links-h">Links</h2>
+          <p>The repository is private. A redacted walkthrough can be shared on request.</p>
+          <ul class="link-list">
+            <li><a href="../posko-lrtj-1b/">Related: POSKO LRTJ 1B Monitoring Pipeline</a></li>
+            <li><a href="../../#experience">Professional experience at Len Railway System</a></li>
+          </ul>
+          <div class="cs-next">
+            <a class="btn btn-secondary" href="../assetpilot-ai/">← AssetPilot AI</a>
+            <a class="btn btn-secondary" href="../opspilot/">Next: OpsPilot AI →</a>
+          </div>
+        </section>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Muhhammad Fadel Widjaya Baslin</p>
+      <p>&copy; <span id="year">2026</span> Muhammad Fadel Widjaya Baslin</p>
       <nav class="footer-links" aria-label="Social links">
-        <a class="footer-link" href="https://github.com/Fadel3215a" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="footer-link" href="https://linkedin.com/in/muhhammad-fadel-widjaya-baslin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="footer-link" href="mailto:mfadelwb@gmail.com">Email</a>
+        <a href="https://github.com/Fadel3215a" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/muhhammad-fadel-widjaya-baslin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mfadelwb@gmail.com">Email</a>
       </nav>
     </div>
   </footer>
 
-  <script src="../../js/script.js"></script>
+  <script src="../../js/script.js" defer></script>
 </body>
 </html>

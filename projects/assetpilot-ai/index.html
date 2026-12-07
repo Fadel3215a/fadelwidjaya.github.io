@@ -2,367 +2,190 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AssetPilot AI — a human-in-the-loop AI-assisted digital asset curation portfolio demo. Static deployment on Vercel with session-only state and a simulated, provider-abstracted AI analysis layer. Built on Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4.">
-  <title>AssetPilot AI — Digital Asset Curation Demo | Fadel Widjaya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AssetPilot AI — Case Study · Fadel Widjaya</title>
+  <meta name="description" content="Case study: AssetPilot AI, a Next.js digital asset management application with human-in-the-loop AI curation, PostgreSQL, pgvector search, background jobs and role-based access.">
+  <link rel="canonical" href="https://fadel3215a.github.io/fadelwidjaya.github.io/projects/assetpilot-ai/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AssetPilot AI — Case Study">
+  <meta property="og:description" content="Human-in-the-loop AI curation for digital assets, built with Next.js, PostgreSQL, pgvector and BullMQ.">
+  <meta property="og:url" content="https://fadel3215a.github.io/fadelwidjaya.github.io/projects/assetpilot-ai/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%2334d3b4' text-anchor='middle'%3EFW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="case-study-page">
+<body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="../../index.html">Fadel Widjaya</a>
-      <nav class="site-nav site-nav--case-study" aria-label="Case study">
-        <a class="text-link case-study-back" href="../../index.html#projects">← Back to projects</a>
-      </nav>
+      <a class="logo" href="../../"><span class="logo-mark" aria-hidden="true">FW</span>Fadel Widjaya</a>
+      <a class="back-link" href="../../#projects">← All projects</a>
     </div>
   </header>
 
-  <main id="main" class="case-study">
-    <article class="container narrow">
-      <header class="case-study-header">
-        <p class="card-label">AI · Digital Asset Management · Portfolio Demo</p>
-        <h1>AssetPilot AI <span class="live-badge">Live Demo</span></h1>
-        <p class="lead">
-          A human-in-the-loop AI-assisted digital asset curation demo. AssetPilot AI combines a
-          full curation workflow — asset library, review workspace, quality scoring, and production
-          readiness gates — with a simulated, provider-abstracted AI analysis layer that suggests
-          but never decides. Built on Next.js 16 (App Router), React 19, TypeScript, and Tailwind
-          CSS v4, deployed live on Vercel.
-        </p>
-        <p>
-          <a class="btn btn-primary" href="https://assetpilot-ai-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a>
-          <a class="btn btn-secondary" href="https://github.com/Fadel3215a/assetpilot-ai" target="_blank" rel="noopener noreferrer">GitHub repository</a>
-        </p>
-      </header>
-
-      <!-- Overview -->
-      <section aria-labelledby="overview-heading">
-        <h2 id="overview-heading">Overview</h2>
-        <p>
-          AssetPilot AI is an <strong>independent, feature-complete portfolio demo</strong> exploring
-          how a human curator can organize, evaluate, compare, classify, and prepare digital assets
-          for production — with simulated AI assistance that never replaces human judgment.
-        </p>
-        <p>
-          To be explicit about the positioning: AssetPilot AI is <strong>not</strong> a commercial
-          product, <strong>not</strong> connected to a real organization, and <strong>not</strong> a
-          production enterprise DAM system. It runs entirely in the browser with session-only state
-          — no database, authentication, or external AI APIs — deployed live at
-          <a href="https://assetpilot-ai-ten.vercel.app/" target="_blank" rel="noopener noreferrer">assetpilot-ai-ten.vercel.app</a>.
-        </p>
-        <div class="crdl-flow" aria-label="Asset curation workflow">
-          <p class="crdl-flow-steps">
-            Discover → Understand → Review → Decide → Prepare for Production
-          </p>
-        </div>
-        <p>
-          The application models an internal creative-operations workflow: assets arrive, metadata is
-          managed, quality is assessed, AI offers suggestions, and a curator makes every final decision.
-        </p>
-        <p>
-          <strong>How this differs from OpsPilot:</strong> AssetPilot AI is a fully-built, deployed
-          portfolio demo with a complete curation workflow, polished UX, and documented design
-          decisions. <a href="../opspilot/">OpsPilot</a> is an early research prototype exploring
-          AI-assisted operations audit concepts.
-        </p>
-      </section>
-
-      <!-- Problem -->
-      <section aria-labelledby="problem-heading">
-        <h2 id="problem-heading">Problem</h2>
-        <p>
-          Digital asset teams face growing volume, inconsistent metadata, duplicate files, version
-          sprawl, and pressure to move assets to production quickly. Typical bottlenecks include:
-        </p>
-        <ul>
-          <li><strong>Fragmented metadata:</strong> Assets enter repositories lacking standardized titles, descriptions, technical specifications, and classification tags.</li>
-          <li><strong>Repetitive manual tagging &amp; review:</strong> Categorizing hundreds of media files creates significant administrative overhead.</li>
-          <li><strong>Hidden duplicates &amp; version chaos:</strong> Identifying identical or near-duplicate files across collections is difficult without structured comparison signals.</li>
-          <li><strong>Inconsistent quality standards:</strong> Review criteria vary between reviewers without defined checklists and verifiable quality scoring.</li>
-          <li><strong>Disconnected release gates:</strong> Selecting between competing creative directions often happens ad-hoc, with limited auditability before assets reach production.</li>
-        </ul>
-        <p>
-          AI can help surface patterns and suggestions, but approval, rejection, and production
-          readiness require accountable human judgment. The core design question is how to deliver
-          assistive intelligence without treating automated suggestions as final decisions.
-        </p>
-      </section>
-
-      <!-- Approach -->
-      <section aria-labelledby="approach-heading">
-        <h2 id="approach-heading">Approach</h2>
-        <p>
-          AssetPilot demonstrates a structured curation workflow built on a single operating
-          principle: <strong>"AI suggests. You decide."</strong>
-        </p>
-        <ol>
-          <li><strong>Discovery &amp; organization:</strong> A library with collections, search, and filters for browsing assets.</li>
-          <li><strong>Metadata management:</strong> Extracted file metadata and editable metadata fields, kept distinct from AI suggestions.</li>
-          <li><strong>Simulated AI analysis:</strong> A deterministic provider suggests tags, collections, and observations for review.</li>
-          <li><strong>Curator evaluation:</strong> Checklist-based quality assessment and curator quality scoring.</li>
-          <li><strong>Comparison &amp; version history:</strong> Side-by-side asset comparison and non-destructive versioning support decision-making.</li>
-          <li><strong>Production readiness:</strong> Checklist-driven gates that only a curator can clear — never an automated decision.</li>
-        </ol>
-      </section>
-
-      <!-- Product / Solution -->
-      <section aria-labelledby="features-heading">
-        <h2 id="features-heading">Key feature breakdown</h2>
-        <div class="feature-groups">
-          <article class="feature-group">
-            <h3>Asset library &amp; upload</h3>
-            <ul class="tag-list tag-list--wrap">
-              <li>Browser File API upload</li>
-              <li>Real image / video / audio previews</li>
-              <li>Metadata extraction &amp; editing</li>
-              <li>Search &amp; filters</li>
-              <li>Bulk tag / collection operations</li>
-              <li>Non-destructive versions</li>
-            </ul>
-            <p class="placeholder-note">
-              Uploaded files use object URLs with session-only storage — processed locally, never
-              sent to a server.
-            </p>
-          </article>
-          <article class="feature-group">
-            <h3>Review workspace</h3>
-            <ul class="tag-list tag-list--wrap">
-              <li>Dedicated curation queue</li>
-              <li>Quality checklist</li>
-              <li>Curator quality score</li>
-              <li>Decision history</li>
-              <li>Approve / Request changes / Reject</li>
-            </ul>
-            <p class="placeholder-note">
-              A focused workspace where every review step is explicit, scored, and recorded.
-            </p>
-          </article>
-          <article class="feature-group">
-            <h3>AI assistance</h3>
-            <ul class="tag-list tag-list--wrap">
-              <li>Provider-abstracted AI analysis</li>
-              <li>Deterministic simulated provider</li>
-              <li>Tag, collection &amp; observation suggestions</li>
-              <li>Accept / Edit / Dismiss per suggestion</li>
-              <li>Explicit "simulated" labeling</li>
-            </ul>
-            <p class="placeholder-note">
-              AI suggests; the curator decides. Suggestions are clearly labeled as simulated or
-              demo confidence throughout the app.
-            </p>
-          </article>
-          <article class="feature-group">
-            <h3>Production readiness</h3>
-            <ul class="tag-list tag-list--wrap">
-              <li>Checklist-based gates</li>
-              <li>Blocking-item visibility</li>
-              <li>Curator-driven status</li>
-              <li>Comparison workspace</li>
-              <li>Release decision audit trail</li>
-            </ul>
-            <p class="placeholder-note">
-              Checklist-driven production readiness — AI highlights blockers but never clears a gate.
-            </p>
-          </article>
-          <article class="feature-group">
-            <h3>Operations dashboard</h3>
-            <ul class="tag-list tag-list--wrap">
-              <li>Dashboard metrics</li>
-              <li>Reviews history</li>
-              <li>Activity timeline</li>
-              <li>Demo session reset</li>
-            </ul>
-            <p class="placeholder-note">
-              An overview of library activity, review throughput, and decision history — with one-click
-              reset of the demo session.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Workflow -->
-      <section aria-labelledby="workflow-heading">
-        <h2 id="workflow-heading">Workflow</h2>
-        <div class="workflow-viz" aria-label="AssetPilot AI workflow">
-          <ol class="workflow-steps">
-            <li class="workflow-step">
-              <span class="workflow-step-label">01</span>
-              <span class="workflow-step-text">Discover</span>
-            </li>
-            <li class="workflow-step">
-              <span class="workflow-step-label">02</span>
-              <span class="workflow-step-text">Understand</span>
-            </li>
-            <li class="workflow-step">
-              <span class="workflow-step-label">03</span>
-              <span class="workflow-step-text">Review</span>
-            </li>
-            <li class="workflow-step">
-              <span class="workflow-step-label">04</span>
-              <span class="workflow-step-text">Decide</span>
-            </li>
-            <li class="workflow-step workflow-step--final">
-              <span class="workflow-step-label">05</span>
-              <span class="workflow-step-text">Prepare for Production</span>
-            </li>
+  <main id="main">
+    <header class="cs-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../#projects">Projects</a></li>
+            <li aria-current="page">AssetPilot AI</li>
           </ol>
-        </div>
-        <p>
-          Recommended demo path: Dashboard → Curation Queue → Review Workspace → Compare Assets →
-          Production Readiness.
+        </nav>
+        <p class="eyebrow">P-01 · Full-stack web application</p>
+        <h1>AssetPilot AI</h1>
+        <p class="cs-summary">
+          A digital asset management application where AI suggests and a human curator decides.
+          It started as a browser-only demo in July 2026 and was extended into a full-stack build
+          with a database, authentication, background workers and semantic search.
         </p>
-        <p>
-          Also worth trying: Asset Library → Upload → Extracted Metadata → Edit Metadata →
-          Related Assets → Versions.
-        </p>
-      </section>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Sole designer &amp; developer</dd></div>
+          <div><dt>Timeline</dt><dd>Jul – Oct 2026</dd></div>
+          <div><dt>Status</dt><dd>Live demo · portfolio project</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/Fadel3215a/assetpilot-ai" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a></dd></div>
+        </dl>
+      </div>
+    </header>
 
-      <!-- AI Architecture -->
-      <section aria-labelledby="ai-heading">
-        <h2 id="ai-heading">AI architecture &amp; provider abstraction</h2>
-        <div class="crdl-flow" aria-label="AI analysis data flow">
-          <p class="crdl-flow-steps">
-            Asset data → AIAnalysisProvider → AIAnalysisResult → UI
+    <div class="container cs-layout">
+      <nav class="cs-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#objectives">Objectives</a></li>
+          <li><a href="#contribution">My contribution</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#technologies">Technologies</a></li>
+          <li><a href="#implementation">Implementation</a></li>
+          <li><a href="#results">Results &amp; limitations</a></li>
+          <li><a href="#links">Links</a></li>
+        </ol>
+      </nav>
+
+      <article class="cs-body">
+        <section id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h">Problem</h2>
+          <p>
+            Teams that produce a lot of creative or AI-generated assets end up with inconsistent
+            metadata, duplicate files and several versions of the same asset. AI can tag and sort
+            assets quickly, but deciding whether an asset is good enough for production still needs
+            an accountable person.
           </p>
-        </div>
-        <ul>
-          <li><strong>AIAnalysisProvider interface:</strong> defines the boundary between asset data and AI analysis output.</li>
-          <li><strong>MockAIAnalysisProvider:</strong> the current deterministic implementation — portfolio demos stay reproducible without API keys.</li>
-          <li><strong>Consumer contract:</strong> UI components consume <code>asset.aiAnalysis</code>, not the mock generator directly.</li>
-          <li><strong>Swap-ready design:</strong> a real model could replace the provider behind the same interface without rewriting the UI.</li>
-        </ul>
-        <p>
-          AI outputs are labeled <strong>AI Suggestion</strong>, <strong>Simulated AI Analysis</strong>,
-          or <strong>Demo Confidence</strong> throughout the app — preventing misleading claims about
-          real inference.
-        </p>
-      </section>
+          <p>
+            I wanted to model that workflow: AI does the repetitive analysis, and every approval,
+            rejection or production decision is made and recorded by a curator.
+          </p>
+        </section>
 
-      <!-- Human-in-the-Loop -->
-      <section aria-labelledby="hitl-heading">
-        <h2 id="hitl-heading">Human-in-the-loop design</h2>
-        <ul>
-          <li>AI suggestions require an explicit <strong>Accept</strong>, <strong>Edit</strong>, or <strong>Dismiss</strong>.</li>
-          <li><strong>Approve</strong>, <strong>Request Changes</strong>, and <strong>Reject</strong> are curator-only actions.</li>
-          <li>Comparison and production decisions require curator reasoning.</li>
-          <li>Curator feedback history records human responses — it is not model training.</li>
-          <li>Nothing is auto-approved or auto-rejected by AI.</li>
-        </ul>
-      </section>
+        <section id="objectives" aria-labelledby="objectives-h">
+          <h2 id="objectives-h">Objectives</h2>
+          <ul>
+            <li>Build a curation workflow: queue, review workspace, quality checklist, scoring and decision history.</li>
+            <li>Keep AI behind a provider interface so the UI does not depend on one model or on having an API key.</li>
+            <li>Never let AI approve or reject an asset on its own; label simulated output clearly.</li>
+            <li>Practise production concerns on a personal project: persistence, authentication, background jobs, tests.</li>
+          </ul>
+        </section>
 
-      <!-- Architecture -->
-      <section aria-labelledby="architecture-heading">
-        <h2 id="architecture-heading">Architecture &amp; technology</h2>
-        <p>
-          AssetPilot AI is a static, client-side application. All state lives in React Context with
-          session-only persistence, and the app is statically exported and served from Vercel.
-        </p>
-        <ul>
-          <li><strong>Next.js 16 (App Router):</strong> route structure and static pre-rendering for the demo's routes and seeded assets.</li>
-          <li><strong>React 19 + TypeScript:</strong> typed domain model (<code>types/</code>), feature components, and UI primitives.</li>
-          <li><strong>Tailwind CSS v4:</strong> styling and responsive layout.</li>
-          <li><strong>React Context (session state):</strong> library, curation, and AI analysis state with no persistence layer.</li>
-          <li><strong>Vercel deployment:</strong> the static <code>out/</code> build is deployed to Vercel and served at the live demo URL.</li>
-        </ul>
-      </section>
+        <section id="contribution" aria-labelledby="contribution-h">
+          <h2 id="contribution-h">My contribution</h2>
+          <p>
+            I built the project alone. I defined the product scope and the human-in-the-loop rules,
+            planned the work in staged releases (v1 phases 1–5, then v1.5 stages 1–5), and used AI
+            coding assistants for implementation, with the repository's agent instruction files
+            setting conventions. I reviewed each stage, fixed build and deployment problems, and kept
+            the commit history readable.
+          </p>
+        </section>
 
-      <!-- Design decisions -->
-      <section aria-labelledby="decisions-heading">
-        <h2 id="decisions-heading">Key design decisions</h2>
-        <ul>
-          <li><strong>Session-only state</strong> keeps the demo self-contained and privacy-safe — uploaded files never leave the browser.</li>
-          <li><strong>Deterministic mock AI</strong> makes portfolio demos reproducible without API keys or external dependencies.</li>
-          <li><strong>Explicit labeling</strong> prevents misleading claims about real inference.</li>
-          <li><strong>Checklist-driven production</strong> mirrors real DAM governance patterns.</li>
-          <li><strong>Provider abstraction</strong> documents intent for future real AI integration.</li>
-        </ul>
-      </section>
+        <section id="architecture" aria-labelledby="architecture-h">
+          <h2 id="architecture-h">Technical architecture</h2>
+          <ol class="flow">
+            <li><strong>Next.js App Router UI</strong><span>Library, curation queue, review workspace, comparison, collections, production readiness.</span></li>
+            <li><strong>Server actions and API routes</strong><span>Mutations, search, export, job status and upload endpoints, guarded by role checks.</span></li>
+            <li><strong>AI provider layer</strong><span><code>AIAnalysisProvider</code> interface: a Gemini provider when <code>GEMINI_API_KEY</code> is set, otherwise a deterministic mock. Failures fall back to the mock.</span></li>
+            <li><strong>Background workers</strong><span>BullMQ on Redis for ingestion, rendition and AI-analysis jobs, with progress streamed to the UI over Server-Sent Events.</span></li>
+            <li><strong>Data and storage</strong><span>PostgreSQL through Prisma, pgvector (1536-dimension embeddings, HNSW index) for semantic search, S3-compatible object storage with a local fallback.</span></li>
+          </ol>
+          <p>
+            Embeddings follow the same fallback idea: OpenAI or Gemini when a key is configured, a
+            deterministic local embedding otherwise, so search keeps working without external services.
+          </p>
+        </section>
 
-      <!-- Outcome -->
-      <section aria-labelledby="outcome-heading">
-        <h2 id="outcome-heading">Outcome</h2>
-        <p>
-          AssetPilot AI ships as a <strong>live, deployed feature-complete portfolio demo</strong>
-          available at
-          <a href="https://assetpilot-ai-ten.vercel.app/" target="_blank" rel="noopener noreferrer">assetpilot-ai-ten.vercel.app</a>.
-          It demonstrates a complete end-to-end curation workflow, from upload and metadata management
-          through quality evaluation, AI-assisted review, and production-readiness decisions.
-        </p>
-        <p>
-          The demo validates that AI-assisted curation is most credible when the technology surfaces
-          and accelerates candidate review while preserving every final decision for a human curator.
-        </p>
-      </section>
+        <section id="technologies" aria-labelledby="technologies-h">
+          <h2 id="technologies-h">Technologies used</h2>
+          <ul class="tag-list">
+            <li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS v4</li><li>Prisma 7</li>
+            <li>PostgreSQL</li><li>pgvector</li><li>Auth.js v5</li><li>BullMQ</li><li>Redis</li>
+            <li>@google/genai</li><li>S3 / Cloudflare R2</li><li>sharp</li><li>Zod</li><li>Vercel</li><li>GitHub Actions</li>
+          </ul>
+        </section>
 
-      <!-- Limitations -->
-      <section aria-labelledby="limitations-heading">
-        <h2 id="limitations-heading">Limitations</h2>
-        <ul>
-          <li><strong>Uploads and edits are lost on refresh</strong> — session-only state, no persistence.</li>
-          <li><strong>No persistent storage, user accounts, or multi-tenant support.</strong></li>
-          <li><strong>AI is simulated</strong> — not connected to OpenAI, Gemini, Anthropic, or similar.</li>
-          <li><strong>Duplicate and related-asset discovery is metadata-based only</strong> — not visual or AI similarity.</li>
-          <li><strong>Seeded demo assets are fictional</strong> — not real client work.</li>
-          <li><strong>Confidence levels are demo labels</strong> — not calibrated probabilities.</li>
-        </ul>
-      </section>
+        <section id="implementation" aria-labelledby="implementation-h">
+          <h2 id="implementation-h">Implementation</h2>
+          <h3>v1: browser-only curation demo (Jul – Aug 2026)</h3>
+          <ul>
+            <li>Session-only asset library with uploads through the browser File API and metadata extraction (dimensions, duration, format).</li>
+            <li>Curation queue and review workspace with a 0–100 curator quality score, mandatory rejection notes and side-by-side comparison.</li>
+            <li>Simulated AI suggestions (tags, collections, observations) that the curator must accept, edit or dismiss.</li>
+            <li>Metadata-based duplicate detection, related-asset discovery, version history and bulk operations.</li>
+            <li>Static export deployed to GitHub Pages through a GitHub Actions workflow.</li>
+          </ul>
+          <h3>v1.5: full-stack build (Aug – Oct 2026)</h3>
+          <ul>
+            <li>PostgreSQL persistence with Prisma migrations and seed data.</li>
+            <li>Auth.js v5 with role-based permissions, route protection and rate limiting; workspace isolation added in October 2026.</li>
+            <li>Gemini 2.0 Flash provider that analyses images, video keyframes and audio specs, with schema validation of the response.</li>
+            <li>Hybrid keyword and vector search with a re-indexing job and search analytics.</li>
+            <li>Presigned direct uploads, WebP rendition generation and a streaming ZIP export.</li>
+            <li>Node test runner suites for media ownership and workspace scoping.</li>
+          </ul>
+        </section>
 
-      <!-- Future improvements -->
-      <section aria-labelledby="future-heading">
-        <h2 id="future-heading">Future improvements</h2>
-        <ul>
-          <li>Optional real AI provider behind the existing <code>AIAnalysisProvider</code> interface.</li>
-          <li>Persistent storage with proper authentication (outside portfolio scope).</li>
-          <li>Visual similarity / perceptual duplicate detection.</li>
-          <li>Export and delivery integrations.</li>
-          <li>Team roles and audit trails.</li>
-        </ul>
-      </section>
+        <section id="results" aria-labelledby="results-h">
+          <h2 id="results-h">Results and limitations</h2>
+          <div class="callout callout--ok">
+            <p>Deployed as a public demo on Vercel. The repository holds 47 commits that document each stage.</p>
+          </div>
+          <ul>
+            <li><strong>Not a commercial product.</strong> It has no real users or customer data, and the seeded assets and curator names are fictional.</li>
+            <li><strong>AI is optional.</strong> Without an API key the app uses the deterministic mock provider. Confidence values are labels, not calibrated probabilities.</li>
+            <li><strong>Test coverage is narrow.</strong> Automated tests cover authorisation and ownership rules, not the full UI.</li>
+            <li><strong>Documentation lags the code.</strong> The repository README still describes the v1 browser-only architecture.</li>
+            <li><strong>Duplicate detection is metadata-based,</strong> not visual similarity.</li>
+          </ul>
+        </section>
 
-      <!-- Technology Stack -->
-      <section aria-labelledby="tech-heading">
-        <h2 id="tech-heading">Technology stack</h2>
-        <ul class="tag-list">
-          <li>Next.js 16 (App Router)</li>
-          <li>React 19</li>
-          <li>TypeScript</li>
-          <li>Tailwind CSS v4</li>
-          <li>React Context</li>
-          <li>Vercel</li>
-          <li>GitHub Actions</li>
-        </ul>
-      </section>
-
-      <!-- Links & Navigation -->
-      <section aria-labelledby="links-heading">
-        <h2 id="links-heading">Links &amp; repository</h2>
-        <ul class="case-study-links">
-          <li><a href="https://assetpilot-ai-ten.vercel.app/" target="_blank" rel="noopener noreferrer">assetpilot-ai-ten.vercel.app</a> — Live demo</li>
-          <li><a href="https://github.com/Fadel3215a/assetpilot-ai" target="_blank" rel="noopener noreferrer">github.com/Fadel3215a/assetpilot-ai</a> — GitHub repository</li>
-          <li><a href="../../index.html#projects">All portfolio projects</a></li>
-        </ul>
-      </section>
-
-      <footer class="case-study-footer">
-        <a class="btn btn-secondary" href="../../index.html#projects">← All projects</a>
-        <a class="btn btn-primary" href="https://assetpilot-ai-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a>
-      </footer>
-    </article>
+        <section id="links" aria-labelledby="links-h">
+          <h2 id="links-h">Repository and live demo</h2>
+          <ul class="link-list">
+            <li><a class="text-link--external" href="https://assetpilot-ai-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo: assetpilot-ai-ten.vercel.app<span class="visually-hidden"> (opens in new tab)</span></a></li>
+            <li><a class="text-link--external" href="https://github.com/Fadel3215a/assetpilot-ai" target="_blank" rel="noopener noreferrer">Source code: github.com/Fadel3215a/assetpilot-ai<span class="visually-hidden"> (opens in new tab)</span></a></li>
+            <li><a class="text-link--external" href="https://fadel3215a.github.io/assetpilot-ai/" target="_blank" rel="noopener noreferrer">v1 static build on GitHub Pages<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          </ul>
+          <div class="cs-next">
+            <a class="btn btn-secondary" href="../../#projects">← All projects</a>
+            <a class="btn btn-secondary" href="../automated-infrastructure-reporting/">Next: Automated Reporting →</a>
+          </div>
+        </section>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Muhhammad Fadel Widjaya Baslin</p>
+      <p>&copy; <span id="year">2026</span> Muhammad Fadel Widjaya Baslin</p>
       <nav class="footer-links" aria-label="Social links">
-        <a class="footer-link" href="https://github.com/Fadel3215a" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="footer-link" href="https://linkedin.com/in/muhhammad-fadel-widjaya-baslin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="footer-link" href="mailto:mfadelwb@gmail.com">Email</a>
+        <a href="https://github.com/Fadel3215a" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/muhhammad-fadel-widjaya-baslin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mfadelwb@gmail.com">Email</a>
       </nav>
     </div>
   </footer>
 
-  <script src="../../js/script.js"></script>
+  <script src="../../js/script.js" defer></script>
 </body>
 </html>

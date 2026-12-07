@@ -2,170 +2,172 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case study: OpsPilot — an AI/engineering research prototype for AI-assisted operations audit, built with Cursor IDE.">
-  <title>OpsPilot — AI Operations Audit Research Prototype | Fadel Widjaya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsPilot AI — Case Study · Fadel Widjaya</title>
+  <meta name="description" content="Case study: OpsPilot AI, a TypeScript storefront audit engine that scans performance and security headers, estimates impact, ranks fixes, generates patches and summarises findings with Gemini.">
+  <link rel="canonical" href="https://fadel3215a.github.io/fadelwidjaya.github.io/projects/opspilot/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OpsPilot AI — Case Study">
+  <meta property="og:description" content="From AI operations audit prototype to a modular TypeScript audit engine with CLI, patch generator and watchdog.">
+  <meta property="og:url" content="https://fadel3215a.github.io/fadelwidjaya.github.io/projects/opspilot/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%2334d3b4' text-anchor='middle'%3EFW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="case-study-page">
+<body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="../../index.html">Fadel Widjaya</a>
-      <nav class="site-nav site-nav--case-study" aria-label="Case study">
-        <a class="text-link case-study-back" href="../../index.html#projects">← Back to projects</a>
-      </nav>
+      <a class="logo" href="../../"><span class="logo-mark" aria-hidden="true">FW</span>Fadel Widjaya</a>
+      <a class="back-link" href="../../#projects">← All projects</a>
     </div>
   </header>
 
-  <main id="main" class="case-study">
-    <article class="container narrow">
-      <header class="case-study-header">
-        <p class="card-label">AI · Operations Audit · Research Prototype</p>
-        <h1>OpsPilot — AI Operations Audit <span class="prototype-badge">Research Prototype</span></h1>
-        <p class="lead">
-          An AI/engineering research prototype exploring how AI-native tooling can support
-          structured operational analysis. OpsPilot is an experimental build focused on ideas
-          and workflows — not a hardened production service.
+  <main id="main">
+    <header class="cs-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../#projects">Projects</a></li>
+            <li aria-current="page">OpsPilot AI</li>
+          </ol>
+        </nav>
+        <p class="eyebrow">P-03 · TypeScript engine &amp; CLI</p>
+        <h1>OpsPilot AI</h1>
+        <p class="cs-summary">
+          An audit engine for online storefronts. It measures page performance and security headers,
+          estimates what slow pages may cost, ranks fixes, generates code patches, and can monitor a
+          site for regressions. Gemini turns the findings into an executive summary.
         </p>
-        <p>
-          <a class="btn btn-secondary" href="https://ops-pilot-sand.vercel.app" target="_blank" rel="noopener noreferrer">View prototype</a>
-        </p>
-      </header>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Sole designer &amp; developer</dd></div>
+          <div><dt>Timeline</dt><dd>Jun 2026; rebuilt Sep 2026</dd></div>
+          <div><dt>Status</dt><dd>Live demo · portfolio project</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/Fadel3215a/Ops-Pilot" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a></dd></div>
+        </dl>
+      </div>
+    </header>
 
-      <section aria-labelledby="scope-heading">
-        <h2 id="scope-heading">How OpsPilot relates to AssetPilot AI</h2>
-        <p>
-          To be explicit about the distinction: <strong>AssetPilot AI</strong> is a
-          <a href="../assetpilot-ai/">feature-complete, deployed portfolio demo</a> — a fully built
-          digital asset curation workflow with a polished UI, explicit design decisions, and live
-          static deployment on Vercel. It is the furthest-built software project on this site.
-        </p>
-        <p>
-          <strong>OpsPilot</strong>, by contrast, is an <strong>early research/engineering prototype</strong> —
-          an experimental exploration of how an AI-assisted operations audit workflow could be
-          structured. It demonstrates product and interaction concepts rather than being as fully
-          elaborated as AssetPilot AI.
-        </p>
-      </section>
+    <div class="container cs-layout">
+      <nav class="cs-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#objectives">Objectives</a></li>
+          <li><a href="#contribution">My contribution</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#technologies">Technologies</a></li>
+          <li><a href="#implementation">Implementation</a></li>
+          <li><a href="#results">Results &amp; limitations</a></li>
+          <li><a href="#links">Links</a></li>
+        </ol>
+      </nav>
 
-      <section aria-labelledby="origin-heading">
-        <h2 id="origin-heading">Origin</h2>
-        <p>
-          OpsPilot came from my interest in combining operations knowledge with AI-assisted
-          workflows. Through my work in infrastructure project coordination and my exploration
-          of AI development tools, I wanted to understand whether AI could support operational
-          analysis in a more structured way — not as a generic chat interface, but as a platform
-          designed around how operational problems are identified and reviewed.
-        </p>
-      </section>
+      <article class="cs-body">
+        <section id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h">Problem</h2>
+          <p>
+            Small e-commerce teams often know their site "feels slow" but have no repeatable way to
+            measure it, connect it to business impact, and turn it into a prioritised list of fixes.
+            Audit tools report scores; someone still has to translate them into actions.
+          </p>
+          <p>
+            OpsPilot started in June 2026 as an AI-native operations audit prototype. In September
+            2026 I narrowed it to this one measurable problem and rebuilt it as a modular engine.
+          </p>
+        </section>
 
-      <section aria-labelledby="problem-heading">
-        <h2 id="problem-heading">Problem</h2>
-        <p>
-          Organizations can have operational inefficiencies that are difficult to identify
-          systematically. Review and audit work often happens in ad-hoc documents, disconnected
-          conversations, or informal observations — without a structured environment for
-          analyzing how operations actually function.
-        </p>
-        <p>
-          I was interested in whether an AI-native platform could help structure that analysis —
-          giving operational review a dedicated workflow rather than treating it as an afterthought.
-        </p>
-      </section>
+        <section id="objectives" aria-labelledby="objectives-h">
+          <h2 id="objectives-h">Objectives</h2>
+          <ul>
+            <li>Scan a public URL and collect latency, payload, third-party script and security-header data.</li>
+            <li>Translate the measurements into an estimated impact and a ranked list of fixes.</li>
+            <li>Go one step further than reporting: generate patch files and, optionally, a pull request.</li>
+            <li>Ship as both a web demo and a single-file CLI.</li>
+          </ul>
+        </section>
 
-      <section aria-labelledby="approach-heading">
-        <h2 id="approach-heading">Approach</h2>
-        <p>
-          I explored how an AI-native system could structure operational analysis and audit
-          workflows. This meant thinking about what an operations audit actually involves —
-          identifying areas to review, organizing findings, and iterating on analysis — and
-          designing a platform around those steps rather than around AI capabilities alone.
-        </p>
-        <p>
-          I used Cursor IDE as the primary development environment, applying AI-assisted
-          development to build and iterate on the platform itself. The development process
-          was part of the learning: using AI tools to create a product focused on AI-enabled
-          operational work.
-        </p>
-      </section>
+        <section id="contribution" aria-labelledby="contribution-h">
+          <h2 id="contribution-h">My contribution</h2>
+          <p>
+            I built the project alone with AI-assisted development (Cursor for the first version, later
+            AI coding agents). I defined the five-stage architecture, wrote each stage's scope and
+            acceptance checks, and integrated and deployed the result. The commit history records the
+            build stage by stage.
+          </p>
+        </section>
 
-      <section aria-labelledby="implementation-heading">
-        <h2 id="implementation-heading">Implementation</h2>
-        <p>
-          OpsPilot was built as a research prototype — a web application designed to explore how
-          structured operational analysis could be supported in an AI-native environment. I built
-          it iteratively, refining the workflow and interface as I tested how operational audit
-          concepts translated into a digital product.
-        </p>
-        <p>
-          The prototype is accessible at
-          <a href="https://ops-pilot-sand.vercel.app" target="_blank" rel="noopener noreferrer">ops-pilot-sand.vercel.app</a>.
-          It is a working demonstration of concepts, not a production platform with hardened
-          security, data guarantees, or commercial validation.
-        </p>
-      </section>
+        <section id="architecture" aria-labelledby="architecture-h">
+          <h2 id="architecture-h">Technical architecture</h2>
+          <ol class="flow">
+            <li><strong>Scanner</strong><span>Headless Playwright run, or the PageSpeed Insights API in the serverless endpoint, plus a security-header check.</span></li>
+            <li><strong>Loss engine</strong><span>Converts TTFB, LCP, TBT and payload size into an estimated conversion impact and monthly revenue range.</span></li>
+            <li><strong>Telemetry</strong><span>Read-only connectors (Shopify, Vercel, AWS, HubSpot, plus a mock) and a log parser for cold starts, sync loops and slow queries.</span></li>
+            <li><strong>Remediation and patching</strong><span>Ranks fixes by estimated return, generates AST-based patches with unified diffs, and can open a GitHub pull request.</span></li>
+            <li><strong>Watchdog and CLI</strong><span>Scheduled audits with alert rules and webhooks; <code>audit</code>, <code>patch</code> and <code>watch</code> commands bundled into <code>dist/opspilot.cjs</code>.</span></li>
+            <li><strong>AI summary</strong><span>Gemini API call with a JSON response format produces the executive summary and action plan on the dashboard.</span></li>
+          </ol>
+        </section>
 
-      <section aria-labelledby="outcome-heading">
-        <h2 id="outcome-heading">Outcome</h2>
-        <p>
-          The deliverable is a working research prototype that demonstrates how operational
-          analysis can be structured within an AI-native environment.
-        </p>
-        <p>
-          OpsPilot is a personal, experimental project exploring the intersection of operations
-          knowledge and AI-assisted tooling. It is intentionally positioned as an early prototype —
-          distinct from the fully built <a href="../assetpilot-ai/">AssetPilot AI</a> demo — and has
-          not been validated through commercial deployment or documented business outcomes.
-        </p>
-      </section>
+        <section id="technologies" aria-labelledby="technologies-h">
+          <h2 id="technologies-h">Technologies used</h2>
+          <ul class="tag-list">
+            <li>TypeScript</li><li>Node.js 22+</li><li>Playwright</li><li>PageSpeed Insights API</li><li>Gemini API</li>
+            <li>TypeScript compiler API (AST)</li><li>GitHub REST API</li><li>esbuild</li><li>tsx</li><li>Vercel serverless</li>
+          </ul>
+        </section>
 
-      <section aria-labelledby="learned-heading">
-        <h2 id="learned-heading">What I learned</h2>
-        <ul>
-          <li><strong>AI-assisted development.</strong> Building a product with Cursor IDE showed me how AI tools can accelerate development while still requiring clear thinking about what to build and why.</li>
-          <li><strong>Structuring operational problems for AI systems.</strong> AI platforms need operational context defined clearly — vague inputs produce vague analysis, regardless of the underlying model.</li>
-          <li><strong>Product thinking.</strong> Moving from "AI can analyze operations" to an actual platform required decisions about workflow, scope, and what the user experience should feel like.</li>
-          <li><strong>Translating operational knowledge into a digital product.</strong> My coordination and reporting experience informed how I thought about audit workflows, even though OpsPilot is a separate project from my infrastructure work.</li>
-          <li><strong>Iterating on an AI-enabled workflow.</strong> Early versions revealed gaps in how analysis was structured. Each iteration refined both the platform and my understanding of what operational audit actually needs from a tool.</li>
-        </ul>
-      </section>
+        <section id="implementation" aria-labelledby="implementation-h">
+          <h2 id="implementation-h">Implementation</h2>
+          <ul>
+            <li><strong>Separate TypeScript projects per module,</strong> each type-checked in strict mode.</li>
+            <li><strong>Patch generators</strong> for three fixes: preload the LCP image, defer blocking scripts, add missing security headers.</li>
+            <li><strong>Dry-run everywhere:</strong> synthetic scans and dry-run pull requests let the pipeline run without network access or tokens.</li>
+            <li><strong>Alert rules</strong> fire on high estimated loss or a performance-score drop of 15 points or more between snapshots.</li>
+            <li><strong>Tests:</strong> a script per module and an end-to-end test that exercises the compiled CLI binary.</li>
+          </ul>
+        </section>
 
-      <section aria-labelledby="tools-heading">
-        <h2 id="tools-heading">Tools &amp; technologies</h2>
-        <ul class="tag-list">
-          <li>Cursor IDE</li>
-        </ul>
-      </section>
+        <section id="results" aria-labelledby="results-h">
+          <h2 id="results-h">Results and limitations</h2>
+          <div class="callout callout--ok">
+            <p>The web audit is live on Vercel and the CLI builds into a single executable file.</p>
+          </div>
+          <ul>
+            <li><strong>Revenue figures are estimates</strong> from a latency-to-conversion model, not measurements from a real store.</li>
+            <li><strong>Not validated with customers.</strong> No business has used it on a production storefront.</li>
+            <li><strong>Telemetry connectors are read-only</strong> and were developed against a mock provider.</li>
+            <li><strong>Patch coverage is narrow:</strong> three fix types, aimed at Next.js-style projects.</li>
+          </ul>
+        </section>
 
-      <section aria-labelledby="links-heading">
-        <h2 id="links-heading">Links</h2>
-        <ul class="case-study-links">
-          <li><a href="https://ops-pilot-sand.vercel.app" target="_blank" rel="noopener noreferrer">ops-pilot-sand.vercel.app</a> — prototype</li>
-          <li><a href="../assetpilot-ai/">AssetPilot AI</a> — feature-complete digital asset curation demo</li>
-          <li><a href="https://github.com/Fadel3215a" target="_blank" rel="noopener noreferrer">github.com/Fadel3215a</a> — GitHub profile</li>
-        </ul>
-      </section>
-
-      <footer class="case-study-footer">
-        <a class="btn btn-secondary" href="../../index.html#projects">← All projects</a>
-        <a class="btn btn-secondary" href="https://ops-pilot-sand.vercel.app" target="_blank" rel="noopener noreferrer">View prototype</a>
-      </footer>
-    </article>
+        <section id="links" aria-labelledby="links-h">
+          <h2 id="links-h">Repository and live demo</h2>
+          <ul class="link-list">
+            <li><a class="text-link--external" href="https://ops-pilot-sand.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo: ops-pilot-sand.vercel.app<span class="visually-hidden"> (opens in new tab)</span></a></li>
+            <li><a class="text-link--external" href="https://github.com/Fadel3215a/Ops-Pilot" target="_blank" rel="noopener noreferrer">Source code: github.com/Fadel3215a/Ops-Pilot<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          </ul>
+          <div class="cs-next">
+            <a class="btn btn-secondary" href="../automated-infrastructure-reporting/">← Automated Reporting</a>
+            <a class="btn btn-secondary" href="../posko-lrtj-1b/">Next: POSKO Pipeline →</a>
+          </div>
+        </section>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Muhhammad Fadel Widjaya Baslin</p>
+      <p>&copy; <span id="year">2026</span> Muhammad Fadel Widjaya Baslin</p>
       <nav class="footer-links" aria-label="Social links">
-        <a class="footer-link" href="https://github.com/Fadel3215a" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="footer-link" href="https://linkedin.com/in/muhhammad-fadel-widjaya-baslin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="footer-link" href="mailto:mfadelwb@gmail.com">Email</a>
+        <a href="https://github.com/Fadel3215a" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/muhhammad-fadel-widjaya-baslin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mfadelwb@gmail.com">Email</a>
       </nav>
     </div>
   </footer>
 
-  <script src="../../js/script.js"></script>
+  <script src="../../js/script.js" defer></script>
 </body>
 </html>

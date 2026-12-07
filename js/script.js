@@ -81,21 +81,14 @@
   /* Subtle scroll reveal */
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
     var revealSelectors = [
-      ".hero-content",
-      ".hero-visual",
-      ".capability-grid",
-      ".selected-work-preview",
-      ".content-panel",
-      ".timeline-item",
+      ".timeline > li",
       ".project-card",
-      ".research-card",
-      ".skill-category",
-      ".contact-card",
-      ".education-item",
-      ".case-study-header",
-      ".case-study section",
-      ".workflow-viz",
-      ".system-map"
+      ".capability",
+      ".rd-card",
+      ".edu-card",
+      ".cert-list",
+      ".contact-panel",
+      ".cs-body section"
     ];
 
     var revealElements = document.querySelectorAll(revealSelectors.join(","));
