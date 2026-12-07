@@ -6,13 +6,16 @@ Live: <https://fadel3215a.github.io/fadelwidjaya.github.io/>
 
 ## Stack
 
-Plain HTML, one CSS file and one small JavaScript file. No framework, no package dependencies, no build step. Fonts are system fonts, so the site loads with three requests.
+Plain HTML, one CSS file and one small JavaScript file. No framework, no package dependencies, no build step. The only external asset is the Inter Tight typeface from Google Fonts (falls back to Helvetica/Arial).
+
+Design direction: dark premium editorial. Near-black canvas, oversized uppercase type, small uppercase labels, hairline separators, no cards, rounded containers or UI gradients. Motion is limited to masked type reveals, image unmasking on scroll, a slow drifting hero visual and a scroll cue, and all of it is disabled under `prefers-reduced-motion`.
 
 ```text
 /
-├── index.html                  # Hero, About, Experience, Projects, Capabilities, R&D, Education, Contact
-├── css/style.css               # Design tokens (light + dark), layout, components, case-study template
-├── js/script.js                # Mobile nav, active-section highlight, footer year, scroll reveal
+├── index.html                  # Hero, About, Experience, Work, Capabilities, R&D, Education, Contact
+├── css/style.css               # Design system: tokens, header, hero, editorial sections, case studies, motion
+├── js/script.js                # Active-section highlight, header state, hero parallax, scroll reveal
+├── assets/images/*.webp        # Real screenshots of the live demos (AssetPilot v1, OpsPilot), captured Dec 2026
 ├── projects/<slug>/index.html  # One case study per folder (clean URLs on GitHub Pages)
 ├── sitemap.xml
 └── sertifikat_*.pdf            # Dicoding certificates (verifiable at dicoding.com/certificates/<ID>)
@@ -22,7 +25,9 @@ Case studies: `assetpilot-ai`, `automated-infrastructure-reporting`, `opspilot`,
 
 ## Editing
 
-- Colours, spacing and fonts are CSS custom properties at the top of `css/style.css`; dark mode overrides them in one `prefers-color-scheme` block.
+- Colours, type scale, spacing and easing are CSS custom properties at the top of `css/style.css`. `--inset` is the content column; `--edge` is the page margin.
+- Add `class="reveal"` to text blocks and `class="reveal-media"` to figures to animate them on scroll.
+- Projects without public screenshots use a typographic `.schematic`; only add an image when it is a real capture of the project.
 - Each case study follows the same sections: Problem, Objectives, My contribution, Architecture, Technologies, Implementation, Results & limitations, Links. Copy an existing page to add a new one, then add it to `index.html` and `sitemap.xml`.
 - Architecture diagrams are `<ol class="flow">` lists, so they stay readable on mobile and by screen readers.
 
