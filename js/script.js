@@ -45,6 +45,32 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   if (tracked.length) setActive();
 
+  /* Click-to-expand screenshots. Without JS (or <dialog>) the link simply opens the image. */
+  var zoomLinks = document.querySelectorAll("a.zoom");
+  if (zoomLinks.length && typeof HTMLDialogElement === "function") {
+    var box = document.createElement("dialog");
+    box.className = "lightbox";
+    box.setAttribute("aria-label", "Expanded screenshot");
+    box.innerHTML = '<button class="lightbox__close" type="button">Close</button><img alt=""><p class="lightbox__cap"></p>';
+    document.body.appendChild(box);
+    var boxImg = box.querySelector("img");
+    var boxCap = box.querySelector(".lightbox__cap");
+    zoomLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        var thumb = link.querySelector("img");
+        var caption = link.parentNode.querySelector("figcaption");
+        boxImg.src = link.href;
+        boxImg.alt = thumb ? thumb.alt : "";
+        boxCap.textContent = caption ? caption.textContent : "";
+        box.showModal();
+        box.scrollTop = 0;
+      });
+    });
+    box.querySelector(".lightbox__close").addEventListener("click", function () { box.close(); });
+    box.addEventListener("click", function (event) { if (event.target === box) box.close(); });
+  }
+
   /* Reveal on scroll: typography rises, media unmasks */
   document.querySelectorAll(".cs-body section").forEach(function (el) { el.classList.add("reveal"); });
   var items = document.querySelectorAll(".reveal, .reveal-media");

@@ -60,12 +60,22 @@
       </div>
     </header>
 
-    <div class="cs-figures">
-      <figure class="cs-figure reveal-media">
-        <img src="../../assets/images/opspilot-audit.webp" width="1440" height="900" decoding="async" alt="OpsPilot AI landing page with a store URL field, a Run Audit button and baseline sliders for traffic, order value and conversion rate.">
-        <figcaption>Live demo · audit entry · captured Dec 2026</figcaption>
+    <section class="showcase" aria-label="Screenshot of the live application">
+      <p class="label label--muted showcase__head">Live application · ops-pilot-sand.vercel.app · captured 7 Dec 2026 at 1440 × 1000</p>
+
+      <figure class="cs-figure cs-figure--wide reveal-media">
+        <a class="zoom" href="../../assets/images/projects/opspilot/audit-interface.webp" aria-label="Expand screenshot: audit interface">
+          <img src="../../assets/images/projects/opspilot/audit-interface.webp" width="2000" height="1389" decoding="async" alt="OpsPilot AI audit page: headline 'Find the revenue your storefront is silently leaking', a store URL field with a Run Audit button, and baseline sliders for monthly traffic (50,000), average order value ($85) and baseline conversion rate (2.5%).">
+        </a>
+        <figcaption>Storefront audit interface (full page). Store URL input and the baseline controls that drive the loss model: monthly traffic, average order value and conversion rate. Dollar figures OpsPilot produces are model estimates from these assumptions, not measured revenue.</figcaption>
       </figure>
-    </div>
+
+      <p class="showcase-note">
+        Not shown: audit results. On 7 December 2026 the live audit returned
+        "PageSpeed API returned HTTP 429" for every public test storefront tried (Vercel's and
+        Shopify's demo stores), so no genuine results could be captured.
+      </p>
+    </section>
 
     <div class="container cs-layout">
       <nav class="cs-toc" aria-label="On this page">
@@ -150,13 +160,14 @@
         <section id="results" aria-labelledby="results-h">
           <h2 id="results-h">Results and limitations</h2>
           <div class="callout callout--ok">
-            <p>The web audit is live on Vercel and the CLI builds into a single executable file.</p>
+            <p>The web audit is deployed on Vercel and the CLI builds into a single executable file.</p>
           </div>
           <ul>
             <li><strong>Revenue figures are estimates</strong> from a latency-to-conversion model, not measurements from a real store.</li>
             <li><strong>Not validated with customers.</strong> No business has used it on a production storefront.</li>
             <li><strong>Telemetry connectors are read-only</strong> and were developed against a mock provider.</li>
             <li><strong>Patch coverage is narrow:</strong> three fix types, aimed at Next.js-style projects.</li>
+            <li><strong>Live audit currently rate-limited.</strong> On 7 Dec 2026 the deployed scanner's PageSpeed requests returned HTTP 429, so the web audit showed an error instead of results.</li>
           </ul>
         </section>
 

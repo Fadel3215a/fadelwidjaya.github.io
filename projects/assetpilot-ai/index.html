@@ -60,16 +60,43 @@
       </div>
     </header>
 
-    <div class="cs-figures">
-      <figure class="cs-figure reveal-media">
-        <img src="../../assets/images/assetpilot-dashboard.webp" width="1440" height="900" decoding="async" alt="AssetPilot AI dashboard with a sidebar menu and a grid of seeded demo assets.">
-        <figcaption>v1 static build · dashboard · captured Dec 2026</figcaption>
+    <section class="showcase" aria-label="Screenshots of the live application">
+      <p class="label label--muted showcase__head">Live application · assetpilot-ai-ten.vercel.app · signed-out view · captured 7 Dec 2026 at 1440 × 1000</p>
+
+      <figure class="cs-figure cs-figure--wide cs-figure--tall reveal-media">
+        <a class="zoom" href="../../assets/images/projects/assetpilot/dashboard.webp" aria-label="Expand screenshot: dashboard">
+          <img src="../../assets/images/projects/assetpilot/dashboard.webp" width="2000" height="2340" decoding="async" alt="AssetPilot AI dashboard: sidebar navigation, heading 'AI-assisted digital asset curation', an empty workspace, attention counters for pending review, metadata issues and possible duplicates, a seven-step curation workflow, recent activity and AI assistance metrics, all at zero.">
+        </a>
+        <figcaption>Dashboard (full page). The seven-step curation workflow from ingest to production gate, attention counters and AI-assistance metrics. A signed-out visitor sees an empty workspace, so every counter reads zero.</figcaption>
       </figure>
+
       <figure class="cs-figure reveal-media">
-        <img src="../../assets/images/assetpilot-curation.webp" width="1440" height="900" decoding="async" alt="AssetPilot AI curation queue with filters and an asset awaiting review, showing priority, quality score and collection.">
-        <figcaption>v1 static build · curation queue · captured Dec 2026</figcaption>
+        <a class="zoom" href="../../assets/images/projects/assetpilot/asset-library.webp" aria-label="Expand screenshot: asset library">
+          <img src="../../assets/images/projects/assetpilot/asset-library.webp" width="2000" height="1538" loading="lazy" decoding="async" alt="AssetPilot AI asset library: upload drop zone for images, video, audio and 3D, a default collection selector, a note that uploads go to S3 or R2 storage and AI analysis runs through a background queue, bulk select, and search and filter controls.">
+        </a>
+        <figcaption>Asset Library. Direct-to-storage upload, the background AI-analysis queue (Gemini when a key is configured, deterministic local analysis otherwise), bulk selection and filters.</figcaption>
       </figure>
-    </div>
+
+      <figure class="cs-figure reveal-media">
+        <a class="zoom" href="../../assets/images/projects/assetpilot/hybrid-search.webp" aria-label="Expand screenshot: hybrid search">
+          <img src="../../assets/images/projects/assetpilot/hybrid-search.webp" width="2000" height="1389" loading="lazy" decoding="async" alt="AssetPilot AI hybrid search page with a search box and a blend slider set to 55 percent vector, explaining that pgvector similarity and PostgreSQL full-text ranking are fused.">
+        </a>
+        <figcaption>Hybrid Search. A blend dial weights pgvector similarity against PostgreSQL full-text ranking.</figcaption>
+      </figure>
+
+      <figure class="cs-figure reveal-media">
+        <a class="zoom" href="../../assets/images/projects/assetpilot/command-bar.webp" aria-label="Expand screenshot: command bar">
+          <img src="../../assets/images/projects/assetpilot/command-bar.webp" width="2000" height="1389" loading="lazy" decoding="async" alt="AssetPilot AI command bar overlay listing actions: re-index vectors (background job, curator role), export ZIP and toggle theme, with keyboard hints.">
+        </a>
+        <figcaption>⌘K command bar. Role-tagged actions, including the vector re-index background job and the streaming ZIP export.</figcaption>
+      </figure>
+
+      <p class="showcase-note">
+        Not shown: Curation Queue, Reviews and Production Ready. On the live deployment these
+        routes redirect signed-out visitors to the dashboard, and the seeded demo workspace appears
+        only after sign-in, so they could not be captured without credentials.
+      </p>
+    </section>
 
     <div class="container cs-layout">
       <nav class="cs-toc" aria-label="On this page">
@@ -170,7 +197,7 @@
         <section id="results" aria-labelledby="results-h">
           <h2 id="results-h">Results and limitations</h2>
           <div class="callout callout--ok">
-            <p>Deployed as a public demo on Vercel. The repository holds 47 commits that document each stage.</p>
+            <p>Deployed as a public demo on Vercel. The repository holds 47 commits that document each stage. Signed-out visitors see an empty workspace; the seeded demo data and curation routes require sign-in.</p>
           </div>
           <ul>
             <li><strong>Not a commercial product.</strong> It has no real users or customer data, and the seeded assets and curator names are fictional.</li>

@@ -15,7 +15,7 @@ Design direction: dark premium editorial. Near-black canvas, oversized uppercase
 ├── index.html                  # Hero, About, Experience, Work, Capabilities, R&D, Education, Contact
 ├── css/style.css               # Design system: tokens, header, hero, editorial sections, case studies, motion
 ├── js/script.js                # Active-section highlight, header state, hero parallax, scroll reveal
-├── assets/images/*.webp        # Real screenshots of the live demos (AssetPilot v1, OpsPilot), captured Dec 2026
+├── assets/images/projects/      # Live-app screenshots (assetpilot/, opspilot/), 1440×1000 @2x, captured 7 Dec 2026
 ├── projects/<slug>/index.html  # One case study per folder (clean URLs on GitHub Pages)
 ├── sitemap.xml
 └── sertifikat_*.pdf            # Dicoding certificates (verifiable at dicoding.com/certificates/<ID>)
